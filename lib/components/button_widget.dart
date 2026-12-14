@@ -376,40 +376,46 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                                   .labelMedium
                                   .fontStyle,
                             ),
-                            color: valueOrDefault<Color>(
-                              () {
-                                if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'ghost',
-                                    ) ==
-                                    'secondary') {
-                                  return FlutterFlowTheme.of(context)
-                                      .onSecondary;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'ghost',
-                                    ) ==
-                                    'outline') {
-                                  return FlutterFlowTheme.of(context)
-                                      .primaryText;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'ghost',
-                                    ) ==
-                                    'ghost') {
-                                  return FlutterFlowTheme.of(context).primary;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'ghost',
-                                    ) ==
-                                    'destructive') {
-                                  return FlutterFlowTheme.of(context).onError;
-                                } else {
-                                  return FlutterFlowTheme.of(context).onPrimary;
-                                }
-                              }(),
-                              FlutterFlowTheme.of(context).primary,
-                            ),
+                            color: (widget.content == 'Sign In') ||
+                                    (widget.content == 'Forgot Password?')
+                                ? FlutterFlowTheme.of(context).transparent
+                                : valueOrDefault<Color>(
+                                    () {
+                                      if (valueOrDefault<String>(
+                                            widget.variant,
+                                            'ghost',
+                                          ) ==
+                                          'secondary') {
+                                        return FlutterFlowTheme.of(context)
+                                            .onSecondary;
+                                      } else if (valueOrDefault<String>(
+                                            widget.variant,
+                                            'ghost',
+                                          ) ==
+                                          'outline') {
+                                        return FlutterFlowTheme.of(context)
+                                            .primaryText;
+                                      } else if (valueOrDefault<String>(
+                                            widget.variant,
+                                            'ghost',
+                                          ) ==
+                                          'ghost') {
+                                        return FlutterFlowTheme.of(context)
+                                            .primary;
+                                      } else if (valueOrDefault<String>(
+                                            widget.variant,
+                                            'ghost',
+                                          ) ==
+                                          'destructive') {
+                                        return FlutterFlowTheme.of(context)
+                                            .onError;
+                                      } else {
+                                        return FlutterFlowTheme.of(context)
+                                            .onPrimary;
+                                      }
+                                    }(),
+                                    FlutterFlowTheme.of(context).primary,
+                                  ),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .labelMedium

@@ -10,7 +10,8 @@ Future initFirebase() async {
             projectId: "pondera-305",
             storageBucket: "pondera-305.firebasestorage.app",
             messagingSenderId: "987075550320",
-            appId: "1:987075550320:web:afa94f7450fe6ab5b3e8b5"));
+            appId: "1:987075550320:web:afa94f7450fe6ab5b3e8b5",
+            measurementId: "G-TLZQWXMVWB"));
   } else {
     await Firebase.initializeApp();
   }

@@ -95,6 +95,8 @@ class _TabGroupWidgetState extends State<TabGroupWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
+                  logFirebaseEvent('TAB_GROUP_COMP_TabItem_ON_TAP');
+                  logFirebaseEvent('TabItem_execute_callback');
                   await widget.onSignInTap?.call();
                 },
                 child: wrapWithModel(
@@ -122,6 +124,8 @@ class _TabGroupWidgetState extends State<TabGroupWidget> {
                   hoverColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   onTap: () async {
+                    logFirebaseEvent('TAB_GROUP_COMP_TabItem_ON_TAP');
+                    logFirebaseEvent('TabItem_execute_callback');
                     await widget.onSignUpTap?.call();
                   },
                   child: wrapWithModel(

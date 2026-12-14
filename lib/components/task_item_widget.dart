@@ -1,6 +1,6 @@
-import '/components/button_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'task_item_model.dart';
@@ -13,6 +13,7 @@ class TaskItemWidget extends StatefulWidget {
     String? status,
     String? title,
     Color? tone,
+    this.taskRef,
   })  : this.assignee = assignee ?? 'Alex Rivera',
         this.status = status ?? 'In Progress',
         this.title = title ?? 'Implement Auth Flow',
@@ -22,6 +23,9 @@ class TaskItemWidget extends StatefulWidget {
   final String status;
   final String title;
   final Color tone;
+
+  /// Edit DSL param taskRef
+  final DocumentReference? taskRef;
 
   @override
   State<TaskItemWidget> createState() => _TaskItemWidgetState();
@@ -88,7 +92,7 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Implement Auth Flow',
+                      widget.title,
                       maxLines: 1,
                       style: FlutterFlowTheme.of(context).bodyLarge.override(
                             font: GoogleFonts.inter(
@@ -112,35 +116,21 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.person_outline_rounded,
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          size: 14.0,
-                        ),
-                        Text(
-                          'Alex Rivera',
-                          style: FlutterFlowTheme.of(context)
-                              .labelSmall
-                              .override(
-                                font: GoogleFonts.jetBrainsMono(
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .labelSmall
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .labelSmall
-                                      .fontStyle,
-                                ),
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                letterSpacing: 0.0,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .labelSmall
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .labelSmall
-                                    .fontStyle,
-                                lineHeight: 1.2,
-                              ),
+                        if ((false) ?? true)
+                          Icon(
+                            Icons.person_outline_rounded,
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            size: 14.0,
+                          ),
+                        Container(
+                          width: 64.0,
+                          height: 20.0,
+                          child: Container(
+                            child: custom_widgets.TaskAssigneeNames(
+                              fallback: widget.assignee,
+                              taskRef: widget.taskRef,
+                            ),
+                          ),
                         ),
                       ].divide(SizedBox(width: 4.0)),
                     ),
@@ -168,7 +158,13 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            'In Progress',
+                            ((String? s) {
+                              return s == 'inprogress'
+                                  ? 'In Progress'
+                                  : s == 'completed'
+                                      ? 'Completed'
+                                      : 'To Do';
+                            }(widget.status)),
                             style: FlutterFlowTheme.of(context)
                                 .labelSmall
                                 .override(
@@ -195,22 +191,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                           ),
                         ].divide(SizedBox(width: 6.0)),
                       ),
-                    ),
-                  ),
-                  wrapWithModel(
-                    model: _model.buttonModel,
-                    updateCallback: () => safeSetState(() {}),
-                    child: ButtonWidget(
-                      icon: false,
-                      iconPresent: true,
-                      iconEnd: false,
-                      iconEndPresent: false,
-                      content: 'Upload Proof',
-                      variant: 'ghost',
-                      size: 'small',
-                      fullWidth: false,
-                      loading: false,
-                      disabled: false,
                     ),
                   ),
                 ].divide(SizedBox(height: 4.0)),

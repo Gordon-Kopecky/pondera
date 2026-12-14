@@ -31,10 +31,54 @@
               "client_type": 3
             },
             {
-              "client_id": "987075550320-v985pqc5enu19qi4kin7d8fccn6ehevj.apps.googleusercontent.com",
+              "client_id": "987075550320-f1rb8mu86gbt3snsmon249rmubg4um09.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.pondera"
+                "bundle_id": "edu.uri.csc305.f26t13"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987075550320:android:f12c4b8085133177b3e8b5",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.f26t13"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "987075550320-0m1v7fj3ke9hkqobuev47fh5ld0n974v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "edu.uri.csc305.f26t13",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "987075550320-m1lvh2m6b2dfoffsa69ik9m6emum4jao.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzi537LP3gQPwiyz7oHZn4dY_RHqbDTv4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "987075550320-m1lvh2m6b2dfoffsa69ik9m6emum4jao.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "987075550320-f1rb8mu86gbt3snsmon249rmubg4um09.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "edu.uri.csc305.f26t13"
               }
             }
           ]

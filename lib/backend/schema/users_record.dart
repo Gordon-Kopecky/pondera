@@ -50,6 +50,21 @@ class UsersRecord extends FirestoreRecord {
   String get role => _role ?? '';
   bool hasRole() => _role != null;
 
+  // "bio" field.
+  String? _bio;
+  String get bio => _bio ?? '';
+  bool hasBio() => _bio != null;
+
+  // "institution" field.
+  String? _institution;
+  String get institution => _institution ?? '';
+  bool hasInstitution() => _institution != null;
+
+  // "major" field.
+  String? _major;
+  String get major => _major ?? '';
+  bool hasMajor() => _major != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -58,6 +73,9 @@ class UsersRecord extends FirestoreRecord {
     _createdTime = snapshotData['created_time'] as DateTime?;
     _phoneNumber = snapshotData['phone_number'] as String?;
     _role = snapshotData['role'] as String?;
+    _bio = snapshotData['bio'] as String?;
+    _institution = snapshotData['institution'] as String?;
+    _major = snapshotData['major'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -100,6 +118,9 @@ Map<String, dynamic> createUsersRecordData({
   DateTime? createdTime,
   String? phoneNumber,
   String? role,
+  String? bio,
+  String? institution,
+  String? major,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -110,6 +131,9 @@ Map<String, dynamic> createUsersRecordData({
       'created_time': createdTime,
       'phone_number': phoneNumber,
       'role': role,
+      'bio': bio,
+      'institution': institution,
+      'major': major,
     }.withoutNulls,
   );
 
@@ -127,7 +151,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.uid == e2?.uid &&
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
-        e1?.role == e2?.role;
+        e1?.role == e2?.role &&
+        e1?.bio == e2?.bio &&
+        e1?.institution == e2?.institution &&
+        e1?.major == e2?.major;
   }
 
   @override
@@ -138,7 +165,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.uid,
         e?.createdTime,
         e?.phoneNumber,
-        e?.role
+        e?.role,
+        e?.bio,
+        e?.institution,
+        e?.major
       ]);
 
   @override

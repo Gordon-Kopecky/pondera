@@ -1,5 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
@@ -257,7 +258,7 @@ class _ProjectCardD5563bd0WidgetState extends State<ProjectCardD5563bd0Widget> {
                     child: LinearPercentIndicator(
                       percent: valueOrDefault<double>(
                         widget.progress,
-                        0.75,
+                        0.0,
                       ),
                       lineHeight: 6.0,
                       animation: true,
@@ -277,7 +278,7 @@ class _ProjectCardD5563bd0WidgetState extends State<ProjectCardD5563bd0Widget> {
                     ),
                   ),
                   Text(
-                    '\${progress * 100}%',
+                    functions.progressPercentText(widget.progress),
                     style: FlutterFlowTheme.of(context).labelSmall.override(
                           font: GoogleFonts.jetBrainsMono(
                             fontWeight: FontWeight.bold,

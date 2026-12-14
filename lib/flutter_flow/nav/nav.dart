@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -86,6 +88,23 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? NavBarPage() : AuthPortalWidget(),
         ),
         FFRoute(
+          name: SettingsWidget.routeName,
+          path: SettingsWidget.routePath,
+          builder: (context, params) => SettingsWidget(),
+        ),
+        FFRoute(
+          name: EditProfileWidget.routeName,
+          path: EditProfileWidget.routePath,
+          builder: (context, params) => EditProfileWidget(),
+        ),
+        FFRoute(
+          name: TeamAnalyticsWidget.routeName,
+          path: TeamAnalyticsWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'TeamAnalytics')
+              : TeamAnalyticsWidget(),
+        ),
+        FFRoute(
           name: AuthPortalWidget.routeName,
           path: AuthPortalWidget.routePath,
           builder: (context, params) => AuthPortalWidget(),
@@ -98,11 +117,25 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : ProjectBoardWidget(),
         ),
         FFRoute(
-          name: ProjectDashboardWidget.routeName,
-          path: ProjectDashboardWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'ProjectDashboard')
-              : ProjectDashboardWidget(),
+          name: ContributionReportWidget.routeName,
+          path: ContributionReportWidget.routePath,
+          builder: (context, params) => ContributionReportWidget(),
+        ),
+        FFRoute(
+          name: ChatsWidget.routeName,
+          path: ChatsWidget.routePath,
+          builder: (context, params) =>
+              params.isEmpty ? NavBarPage(initialPage: 'Chats') : ChatsWidget(),
+        ),
+        FFRoute(
+          name: TeamChatWidget.routeName,
+          path: TeamChatWidget.routePath,
+          builder: (context, params) => TeamChatWidget(),
+        ),
+        FFRoute(
+          name: WeightEstimateWidget.routeName,
+          path: WeightEstimateWidget.routePath,
+          builder: (context, params) => WeightEstimateWidget(),
         ),
         FFRoute(
           name: TaskListWidget.routeName,
@@ -112,23 +145,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : TaskListWidget(),
         ),
         FFRoute(
-          name: TeamAnalyticsWidget.routeName,
-          path: TeamAnalyticsWidget.routePath,
+          name: ProjectDashboardWidget.routeName,
+          path: ProjectDashboardWidget.routePath,
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'TeamAnalytics')
-              : TeamAnalyticsWidget(),
-        ),
-        FFRoute(
-          name: TeamChatWidget.routeName,
-          path: TeamChatWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'TeamChat')
-              : TeamChatWidget(),
-        ),
-        FFRoute(
-          name: SettingsWidget.routeName,
-          path: SettingsWidget.routePath,
-          builder: (context, params) => SettingsWidget(),
+              ? NavBarPage(initialPage: 'ProjectDashboard')
+              : ProjectDashboardWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -248,6 +269,7 @@ class FFParameters {
     ParamType type, {
     bool isList = false,
     List<String>? collectionNamePath,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -266,6 +288,7 @@ class FFParameters {
       type,
       isList,
       collectionNamePath: collectionNamePath,
+      structBuilder: structBuilder,
     );
   }
 }

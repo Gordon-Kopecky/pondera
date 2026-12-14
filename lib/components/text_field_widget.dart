@@ -372,7 +372,11 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                     widget.leadingIconPresent,
                     true,
                   ))
-                    widget.leadingIcon!,
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 5.0, 0.0),
+                      child: widget.leadingIcon!,
+                    ),
                   Expanded(
                     flex: 1,
                     child: TextFormField(

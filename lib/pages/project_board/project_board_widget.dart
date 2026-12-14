@@ -1,11 +1,17 @@
-import '/components/button_widget.dart';
-import '/components/project_card_d5563bd0_widget.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
+import '/components/nps_prompt_gate_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'project_board_model.dart';
 export 'project_board_model.dart';
 
@@ -29,6 +35,27 @@ class _ProjectBoardWidgetState extends State<ProjectBoardWidget> {
     super.initState();
     _model = createModel(context, () => ProjectBoardModel());
 
+    logFirebaseEvent('screen_view',
+        parameters: {'screen_name': 'ProjectBoard'});
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      logFirebaseEvent('PROJECT_BOARD_ProjectBoard_ON_INIT_STATE');
+      logFirebaseEvent('ProjectBoard_update_app_state');
+      FFAppState().signingOut = false;
+      safeSetState(() {});
+      logFirebaseEvent('ProjectBoard_backend_call');
+      _model.projectsAccount =
+          await UsersRecord.getDocumentOnce(currentUserReference!);
+      logFirebaseEvent('ProjectBoard_update_page_state');
+      _model.isAdministrator = _model.projectsAccount?.role == 'Administrator';
+      safeSetState(() {});
+      logFirebaseEvent('ProjectBoard_update_page_state');
+      _model.projectsReady = true;
+      safeSetState(() {});
+      logFirebaseEvent('ProjectBoard_custom_action');
+      await actions.ensureSelectedProject();
+    });
+
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -41,6 +68,8 @@ class _ProjectBoardWidgetState extends State<ProjectBoardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -49,259 +78,126 @@ class _ProjectBoardWidgetState extends State<ProjectBoardWidget> {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-        body: Column(
-          mainAxisSize: MainAxisSize.max,
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.rectangle,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Color(0xFF1E1B4B), Color(0xFF0B0A10)],
-                        stops: [0.0, 1.0],
-                        begin: AlignmentDirectional(0.0, -1.0),
-                        end: AlignmentDirectional(0, 1.0),
+        body: Visibility(
+          visible: _model.projectsReady ?? true,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.rectangle,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Color(0xFF1E1B4B), Color(0xFF0B0A10)],
+                          stops: [0.0, 1.0],
+                          begin: AlignmentDirectional(0.0, -1.0),
+                          end: AlignmentDirectional(0, 1.0),
+                        ),
+                        shape: BoxShape.rectangle,
                       ),
-                      shape: BoxShape.rectangle,
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(24.0),
                       child: Container(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.start).flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Text(
-                                        'Pondera',
-                                        style: FlutterFlowTheme.of(context)
-                                            .headlineMedium
-                                            .override(
-                                              font: GoogleFonts.spaceGrotesk(
+                        child: Padding(
+                          padding: EdgeInsets.all(24.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.start)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        child: Text(
+                                          'Pondera',
+                                          style: FlutterFlowTheme.of(context)
+                                              .headlineMedium
+                                              .override(
+                                                font: GoogleFonts.spaceGrotesk(
+                                                  fontWeight: FontWeight.w900,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .headlineMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Color(0xFFA78BFA),
+                                                letterSpacing: 0.0,
                                                 fontWeight: FontWeight.w900,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .headlineMedium
                                                         .fontStyle,
+                                                lineHeight: 1.25,
                                               ),
-                                              color: Color(0xFFA78BFA),
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w900,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .headlineMedium
-                                                      .fontStyle,
-                                              lineHeight: 1.25,
-                                            ),
+                                        ),
                                       ),
+                                    ].divide(SizedBox(height: 4.0)),
+                                  ),
+                                  FlutterFlowIconButton(
+                                    borderRadius: 9999.0,
+                                    buttonSize: 40.0,
+                                    fillColor:
+                                        FlutterFlowTheme.of(context).surface20,
+                                    icon: Icon(
+                                      Icons.settings_rounded,
+                                      color: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                      size: 24.0,
                                     ),
-                                  ].divide(SizedBox(height: 4.0)),
-                                ),
-                                FlutterFlowIconButton(
-                                  borderRadius: 9999.0,
-                                  buttonSize: 40.0,
-                                  fillColor:
-                                      FlutterFlowTheme.of(context).surface20,
-                                  icon: Icon(
-                                    Icons.settings_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryText,
-                                    size: 24.0,
+                                    onPressed: () async {
+                                      logFirebaseEvent(
+                                          'PROJECT_BOARD_PAGE_IconButton_ON_TAP');
+                                      logFirebaseEvent(
+                                          'IconButton_navigate_to');
+
+                                      context
+                                          .pushNamed(SettingsWidget.routeName);
+                                    },
                                   ),
-                                  onPressed: () {
-                                    print('IconButton pressed ...');
-                                  },
-                                ),
-                              ],
-                            ),
-                          ].divide(SizedBox(height: 24.0)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              flex: 1,
-              child: SingleChildScrollView(
-                primary: false,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(24.0),
-                      child: Container(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'My Projects',
-                                  style: FlutterFlowTheme.of(context)
-                                      .headlineSmall
-                                      .override(
-                                        font: GoogleFonts.spaceGrotesk(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .headlineSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .headlineSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .headlineSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .headlineSmall
-                                            .fontStyle,
-                                        lineHeight: 1.3,
-                                      ),
-                                ),
-                                wrapWithModel(
-                                  model: _model.buttonModel,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: ButtonWidget(
-                                    icon: false,
-                                    iconPresent: true,
-                                    iconEnd: false,
-                                    iconEndPresent: false,
-                                    content: 'New Project',
-                                    variant: 'primary',
-                                    size: 'medium',
-                                    fullWidth: false,
-                                    loading: false,
-                                    disabled: false,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(
-                                  'Active Workspace',
-                                  style: FlutterFlowTheme.of(context)
-                                      .labelLarge
-                                      .override(
-                                        font: GoogleFonts.jetBrainsMono(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelLarge
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryText,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .labelLarge
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .labelLarge
-                                            .fontStyle,
-                                        lineHeight: 1.3,
-                                      ),
-                                ),
-                                wrapWithModel(
-                                  model: _model.projectCardD5563bd0Model1,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: ProjectCardD5563bd0Widget(
-                                    brief:
-                                        'Focusing on the dark-mode UI for the group project tasks app. Finalizing shaders.',
-                                    deadline: 'Oct 24',
-                                    progress: 0.75,
-                                    title: 'Mobile App Design',
-                                    active: true,
-                                  ),
-                                ),
-                                wrapWithModel(
-                                  model: _model.projectCardD5563bd0Model2,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: ProjectCardD5563bd0Widget(
-                                    brief:
-                                        'Developing the go-to-market plan and social media asset list for Q4.',
-                                    deadline: 'Nov 02',
-                                    progress: 0.42,
-                                    title: 'Marketing Strategy',
-                                    active: false,
-                                  ),
-                                ),
-                                wrapWithModel(
-                                  model: _model.projectCardD5563bd0Model3,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: ProjectCardD5563bd0Widget(
-                                    brief:
-                                        'Connecting Firebase Auth and Firestore triggers for real-time chat.',
-                                    deadline: 'Oct 30',
-                                    progress: 0.9,
-                                    title: 'Backend API Integration',
-                                    active: false,
-                                  ),
-                                ),
-                                wrapWithModel(
-                                  model: _model.projectCardD5563bd0Model4,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: ProjectCardD5563bd0Widget(
-                                    brief:
-                                        'Conducting interviews with 15 target users to validate the task flow.',
-                                    deadline: 'Dec 12',
-                                    progress: 0.15,
-                                    title: 'User Research',
-                                    active: false,
-                                  ),
-                                ),
-                              ].divide(SizedBox(height: 16.0)),
-                            ),
-                          ].divide(SizedBox(height: 24.0)),
+                                ],
+                              ),
+                            ].divide(SizedBox(height: 24.0)),
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                flex: 1,
+                child: Container(
+                  child: custom_widgets.ClassWorkspace(),
+                ),
+              ),
+              wrapWithModel(
+                model: _model.npsPromptGateModel,
+                updateCallback: () => safeSetState(() {}),
+                child: NpsPromptGateWidget(),
+              ),
+            ],
+          ),
         ),
       ),
     );

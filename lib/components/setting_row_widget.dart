@@ -152,22 +152,6 @@ class _SettingRowWidgetState extends State<SettingRowWidget> {
             ),
           ),
         ),
-        if (valueOrDefault<bool>(
-          valueOrDefault<bool>(
-            widget.isLast,
-            false,
-          )
-              ? false
-              : true,
-          true,
-        ))
-          Divider(
-            height: 16.0,
-            thickness: 1.0,
-            indent: 56.0,
-            endIndent: 0.0,
-            color: FlutterFlowTheme.of(context).alternate,
-          ),
       ],
     );
   }

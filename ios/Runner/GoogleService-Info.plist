@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>987075550320-v985pqc5enu19qi4kin7d8fccn6ehevj.apps.googleusercontent.com</string>
+	<string>987075550320-f1rb8mu86gbt3snsmon249rmubg4um09.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.987075550320-v985pqc5enu19qi4kin7d8fccn6ehevj</string>
+	<string>com.googleusercontent.apps.987075550320-f1rb8mu86gbt3snsmon249rmubg4um09</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>987075550320-0m1v7fj3ke9hkqobuev47fh5ld0n974v.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyATB3TJNFfXw2ukI6gypSSoDCm7F_bLja0</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mycompany.pondera</string>
+	<string>edu.uri.csc305.f26t13</string>
 	<key>PROJECT_ID</key>
 	<string>pondera-305</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:987075550320:ios:81c1e64bc5241fc7b3e8b5</string>
+	<string>1:987075550320:ios:a71ceee85d33bf0ab3e8b5</string>
 </dict>
 </plist>

@@ -1,38 +1,37 @@
-import '/components/msg_bubble_widget.dart';
-import '/components/text_field_widget.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'team_chat_widget.dart' show TeamChatWidget;
 import 'package:flutter/material.dart';
 
 class TeamChatModel extends FlutterFlowModel<TeamChatWidget> {
+  ///  Local state fields for this page.
+
+  ProjectsRecord? chatProject;
+
+  String? chatRole = 'none';
+
   ///  State fields for stateful widgets in this page.
 
-  // Model for MsgBubble.
-  late MsgBubbleModel msgBubbleModel1;
-  // Model for MsgBubble.
-  late MsgBubbleModel msgBubbleModel2;
-  // Model for MsgBubble.
-  late MsgBubbleModel msgBubbleModel3;
-  // Model for MsgBubble.
-  late MsgBubbleModel msgBubbleModel4;
-  // Model for TextField.
-  late TextFieldModel textFieldModel;
+  // Stores action output result for [Backend Call - Read Document] action in TeamChat widget.
+  ProjectsRecord? chatProjectOnLoad;
+  // Stores action output result for [Custom Action - chatAccess] action in TeamChat widget.
+  String? chatRoleOnLoad;
+  // State field(s) for MessageInput widget.
+  FocusNode? messageInputFocusNode;
+  TextEditingController? messageInputTextController;
+  String? Function(BuildContext, String?)? messageInputTextControllerValidator;
+  // Stores action output result for [Backend Call - Read Document] action in Container widget.
+  ProjectsRecord? chatProjectBeforeSend;
+  // Stores action output result for [Backend Call - Create Document] action in Container widget.
+  ProjectMessagesRecord? sentChatMessage;
 
   @override
-  void initState(BuildContext context) {
-    msgBubbleModel1 = createModel(context, () => MsgBubbleModel());
-    msgBubbleModel2 = createModel(context, () => MsgBubbleModel());
-    msgBubbleModel3 = createModel(context, () => MsgBubbleModel());
-    msgBubbleModel4 = createModel(context, () => MsgBubbleModel());
-    textFieldModel = createModel(context, () => TextFieldModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
-    msgBubbleModel1.dispose();
-    msgBubbleModel2.dispose();
-    msgBubbleModel3.dispose();
-    msgBubbleModel4.dispose();
-    textFieldModel.dispose();
+    messageInputFocusNode?.dispose();
+    messageInputTextController?.dispose();
   }
 }

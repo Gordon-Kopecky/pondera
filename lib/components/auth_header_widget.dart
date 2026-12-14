@@ -52,73 +52,33 @@ class _AuthHeaderWidgetState extends State<AuthHeaderWidget> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          width: 80.0,
-          height: 80.0,
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                blurRadius: 20.0,
-                color: Color(0xFF9D50BB),
-                offset: Offset(
-                  0.0,
-                  8.0,
-                ),
-                spreadRadius: 0.0,
-              )
-            ],
-            gradient: LinearGradient(
-              colors: [Color(0xFF9D50BB), Color(0xFF6E48AA)],
-              stops: [0.0, 1.0],
-              begin: AlignmentDirectional(1.0, 1.0),
-              end: AlignmentDirectional(-1.0, -1.0),
-            ),
-            borderRadius: BorderRadius.circular(24.0),
-            shape: BoxShape.rectangle,
-          ),
-          alignment: AlignmentDirectional(0.0, 0.0),
-          child: Icon(
-            Icons.polyline_rounded,
-            color: FlutterFlowTheme.of(context).onPrimary,
-            size: 40.0,
-          ),
+          height: 8.0,
         ),
-        Container(
-          height: 16.0,
-        ),
-        Text(
-          valueOrDefault<String>(
-            widget.title,
-            'Pondera',
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8.0),
+          child: Image.asset(
+            'assets/images/Pondera_Scales_Logo.png',
+            width: 128.0,
+            height: 128.0,
+            fit: BoxFit.cover,
           ),
-          style: FlutterFlowTheme.of(context).headlineMedium.override(
-                font: GoogleFonts.spaceGrotesk(
-                  fontWeight: FontWeight.w800,
-                  fontStyle:
-                      FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                ),
-                color: FlutterFlowTheme.of(context).primaryText,
-                letterSpacing: 0.0,
-                fontWeight: FontWeight.w800,
-                fontStyle:
-                    FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                lineHeight: 1.25,
-              ),
         ),
         Text(
           valueOrDefault<String>(
             widget.subtitle,
             'Coordinate. Collaborate. Conquer.',
           ),
-          style: FlutterFlowTheme.of(context).bodyMedium.override(
+          style: FlutterFlowTheme.of(context).authSecondary.override(
                 font: GoogleFonts.inter(
-                  fontWeight:
-                      FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                  fontWeight: FontWeight.w500,
+                  fontStyle:
+                      FlutterFlowTheme.of(context).authSecondary.fontStyle,
                 ),
                 color: FlutterFlowTheme.of(context).secondaryText,
+                fontSize: 14.0,
                 letterSpacing: 0.0,
-                fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                fontWeight: FontWeight.w500,
+                fontStyle: FlutterFlowTheme.of(context).authSecondary.fontStyle,
                 lineHeight: 1.5,
               ),
         ),
