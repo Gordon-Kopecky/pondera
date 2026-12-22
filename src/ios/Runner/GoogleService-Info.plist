@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>987075550320-f1rb8mu86gbt3snsmon249rmubg4um09.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.987075550320-f1rb8mu86gbt3snsmon249rmubg4um09</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>987075550320-0m1v7fj3ke9hkqobuev47fh5ld0n974v.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyATB3TJNFfXw2ukI6gypSSoDCm7F_bLja0</string>
+	<key>GCM_SENDER_ID</key>
+	<string>987075550320</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>edu.uri.csc305.f26t13</string>
+	<key>PROJECT_ID</key>
+	<string>pondera-305</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pondera-305.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:987075550320:ios:a71ceee85d33bf0ab3e8b5</string>
+</dict>
+</plist>
