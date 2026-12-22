@@ -1,5 +1,7 @@
 # Pondera
 
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-Code%20of%20Conduct-4B32C3)](docs/CONDUCT.md)
+
 Pondera helps students organize group projects and gives instructors a way to review how the team divided the work. A project board brings tasks, chat, and submissions together. The effort chart weights completed tasks so that a large assignment can count more than a quick update.
 
 [Open Pondera](https://pondera-b0av7x.flutterflow.app/) · [User guide](https://ponderaapp.github.io/guide.html) · [Developer wiki](https://github.com/Gordon-Kopecky/pondera/wiki)
